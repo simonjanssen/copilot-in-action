@@ -4,8 +4,6 @@ name: Copilot CLI example
 # https://docs.github.com/en/copilot/concepts/agents/copilot-cli/copilot-cli-in-github-actions
 
 on:
-    pull_request:
-        branches: [main]
     workflow_dispatch:
 
 permissions:
