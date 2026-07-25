@@ -1,0 +1,26 @@
+name: Copilot CLI example
+
+# https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions
+
+on:
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+jobs:
+  copilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      
+      - name: Run Copilot
+        run: copilot --model gpt-5.4-mini --yolo -p "say hello and tell me what you see here"
+        env:
+          GITHUB_TOKEN: $
