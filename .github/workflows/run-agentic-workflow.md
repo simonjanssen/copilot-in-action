@@ -2,8 +2,6 @@
 description: This workflow says hello
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
